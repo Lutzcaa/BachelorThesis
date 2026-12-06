@@ -7,9 +7,9 @@ dir = "testfiles/" + test + "/"
 
 ctl = clingo.Control(["0", "--enum-mode=brave", "--stats"])
 
-#ctl.load(dir + "test_edges.lp")
+ctl.load(dir + "test_edges.lp")
 
-ctl.load(dir + "test_shared_refs.lp")
+#ctl.load(dir + "test_shared_refs.lp")
 
 ctl.load("pg_types_checker.lp")
 t0 = time.perf_counter()

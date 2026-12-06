@@ -86,6 +86,7 @@ and(N) :- ref(N, _, _).
 child(N, cp(P, R)) :- ref(N, T, P), root(T, R).
 % plain reference inside a copy -> copy of the referenced root, same position
 and(cp(P, N)) :- copy(P, N), ref(N, _).
+child(cp(P, N), cp(P, R)) :- copy(P, N), ref(N, T), root(T, R).
 
 %#show and/1. #show child/2. #show atom/2.
 
