@@ -1,10 +1,10 @@
 % ========================================================================================
-% PG-Types conformance checker (general, V1)
+% PG-Types conformance checker (general, V2)
 % ----------------------------------------------------------------------------------------
 % Checks the nodes of a property graph against the node types of a PG-Schema graph type and
 % computes a possible typing: every pair (node, type) such that the node conforms to the type.
 %
-% Version: 12.11.2026
+% Version: 04.12.2026
 % Author:  Luca Bauer
 %
 % Input:
@@ -18,16 +18,16 @@
 %       atom(dagId, label(L)). atom(dagId, prop(K, D)).
 %       atom(dagId, blank). atom(dagId, labelopen). atom(dagId, propopen).
 %       ref(dagId, tName).
-%    - for edges: WIP
-%
-% Known limitation: the or-node check is only correct if no or-node is
-% reached twice by the same element (shared references, e.g. ab = s & s).
+%    - for edges: edges add positions to the type checker - (src -> nodeType, edge -> the edgeType Components, tgt -> nodeType)
+%       
 % ========================================================================================
 
-% elements to be typed (later also edges)
+% elements to be typed 
 elem(X) :- node(X).
 elem(X) :- edge(X).
 
+% what type an element fits to before checking the coverage
+% a node X fits to a nodeType T, the same for edges.
 fits(X, T) :- node(X), nodeType(T).
 fits(X, T) :- edge(X), edgeType(T).
 
@@ -55,23 +55,37 @@ at(E, src, Z) :- src(E, Z).
 at(E, edge, E) :- edge(E).
 at(E, tgt, Z) :- tgt(E, Z).
 
-% Copy node type references from edge types to positioned node type copies
+% -----------------------------------------------------------------------------------
+% Positioned copies of node types
+% -----------------------------------------------------------------------------------
+% A positioned reference ref(N, T, P) in an edge type is replaced by a copy of the
+% DAG of node type T. Every copied node is named cp(P, N): the copy of N at position P.
+% Copies are only made from original nodes, so no nested terms arise.
 
+% which nodes are copied:
+% the root of the referenced type ...
 copy(P, R) :- ref(_, T, P), root(T, R).
+% ... all its children ...
 copy(P, M) :- copy(P, R), child(R, M).
+% ... and the roots of types referenced inside it (e.g. employee -> person)
 copy(P, M) :- copy(P, R), ref(R, T), root(T, M).
 
+% the copy keeps the structure of the original
 and(cp(P, N)) :- copy(P, N), and(N).
-or(cp(P, N)) :- copy(P, N), or(N).
-child(cp(P, N1), cp(P, N2)) :- copy(P, N1), copy(P, N2), child(N1, N2). 
-atom(cp(P,N), pos(P, label(L))) :- copy(P, N), atom(N, label(L)).
+or(cp(P, N))  :- copy(P, N), or(N).
+child(cp(P, N1), cp(P, N2)) :- copy(P, N1), copy(P, N2), child(N1, N2).
+
+% atoms get the position of their copy (blank covers nothing, so it needs none)
+atom(cp(P, N), pos(P, label(L)))   :- copy(P, N), atom(N, label(L)).
 atom(cp(P, N), pos(P, prop(K, D))) :- copy(P, N), atom(N, prop(K, D)).
-atom(cp(P, N), blank) :- copy(P, N), atom(N, blank).
-root(T, R) :- copy(P, R), root(T, R).
+atom(cp(P, N), blank)              :- copy(P, N), atom(N, blank).
+
+% references become an & with one child (the referenced root must fit):
+% positioned reference in the edge type -> root of the copy
 and(N) :- ref(N, _, _).
 child(N, cp(P, R)) :- ref(N, T, P), root(T, R).
+% plain reference inside a copy -> copy of the referenced root, same position
 and(cp(P, N)) :- copy(P, N), ref(N, _).
-child(cp(P, N), cp(P, R)) :- copy(P, N), ref(N, T), root(T, R).
 
 %#show and/1. #show child/2. #show atom/2.
 
@@ -104,6 +118,7 @@ cand(X, T) :- fits(X, T), root(T, R), compat(X, R).
 % -----------------------------------------------------------------------------------
 % 3. Choice: every component walks one path from the root to a leaf
 % -----------------------------------------------------------------------------------
+
 % start: every component is at the root
 on(X, T, C, R) :- cand(X, T), comp(X, C), root(T, R).
 
@@ -112,6 +127,14 @@ on(X, T, C, R) :- cand(X, T), comp(X, C), root(T, R).
 
 % move the component to the chosen successor
 on(X, T, C, M) :- on(X, T, C, N), next(X, T, C, N, M).
+
+% same(X, T, C1, C2, N): components C1 and C2 of X reached node N on the same path
+
+% at the root of T, every pair of different components starts together
+same(X, T, C1, C2, R) :- cand(X, T), comp(X, C1), comp(X, C2), root(T, R), C1 != C2.
+
+% they stay together as long as both choose the same successor
+same(X, T, C1, C2, M) :- same(X, T, C1, C2, N), next(X, T, C1, N, M), next(X, T, C2, N, M).
 
 % -----------------------------------------------------------------------------------
 % 4. Coverage: which component a leaf can describe
@@ -128,7 +151,7 @@ covers(N, pos(P, prop(K))) :- atom(N, pos(P, prop(K, _))).
 fail(X, T) :- on(X, T, C, N), not inner(N), not covers(N, C).
 
 % two components take different branches at the same or-node
-fail(X, T) :- or(O), next(X, T, C1, O, M1), next(X, T, C2, O, M2), M1 != M2.
+fail(X, T) :- or(O), next(X, T, C1, O, M1), next(X, T, C2, O, M2), M1 != M2, same(X, T, C1, C2, O).
 
 % -----------------------------------------------------------------------------------
 % 5. Typing: X conforms to T if some choice of paths does not fail

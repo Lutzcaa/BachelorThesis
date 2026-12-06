@@ -1,0 +1,6 @@
+whats left for pg types:
+    - OPEN for edges*
+    - abstract*
+
+evaluation (converter?)
+

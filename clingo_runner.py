@@ -1,17 +1,15 @@
 import clingo;
 import time;
 
-test = "test_1"
+test = "test_2"
 dir = "testfiles/" + test + "/"
 
 
 ctl = clingo.Control(["0", "--enum-mode=brave", "--stats"])
-#ctl.load(dir + "data.lp")
-#ctl.load(dir + "types.lp")
-#ctl.load(dir + "edges.lp")
-#ctl.load(dir + "edgeTypes.lp")
 
-ctl.load(dir + "shared_ref_test.lp")
+#ctl.load(dir + "test_edges.lp")
+
+ctl.load(dir + "test_shared_refs.lp")
 
 ctl.load("pg_types_checker.lp")
 t0 = time.perf_counter()
