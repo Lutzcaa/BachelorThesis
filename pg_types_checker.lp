@@ -22,14 +22,19 @@
 %       
 % ========================================================================================
 
+#defined abstract/1.
+#defined edge/1. #defined edgeType/1.
+#defined src/2.  #defined tgt/2.
+#defined ref/3.  #defined abstract/1.
+
 % elements to be typed 
 elem(X) :- node(X).
 elem(X) :- edge(X).
 
 % what type an element fits to before checking the coverage
 % a node X fits to a nodeType T, the same for edges.
-fits(X, T) :- node(X), nodeType(T).
-fits(X, T) :- edge(X), edgeType(T).
+fits(X, T) :- node(X), nodeType(T), not abstract(T).
+fits(X, T) :- edge(X), edgeType(T), not abstract(T).
 
 % -----------------------------------------------------------------------------------
 % 1. Components: every label and every property key of a node
@@ -79,6 +84,8 @@ child(cp(P, N1), cp(P, N2)) :- copy(P, N1), copy(P, N2), child(N1, N2).
 atom(cp(P, N), pos(P, label(L)))   :- copy(P, N), atom(N, label(L)).
 atom(cp(P, N), pos(P, prop(K, D))) :- copy(P, N), atom(N, prop(K, D)).
 atom(cp(P, N), blank)              :- copy(P, N), atom(N, blank).
+atom(cp(P, N), pos(P, labelopen))          :- copy(P, N), atom(N, labelopen).
+atom(cp(P, N), pos(P, propopen))           :- copy(P, N), atom(N, propopen).
 
 % references become an & with one child (the referenced root must fit):
 % positioned reference in the edge type -> root of the copy
@@ -101,7 +108,8 @@ compat(X, N) :- atom(N, propopen), elem(X).
 
 compat(X, N):- atom(N, pos(P, label(L))), at(X, P, Y), label(Y, L).
 compat(X, N):- atom(N, pos(P, prop(K, D))), at(X, P, Y), val(Y, K, D).
-
+compat(X, N):- atom(N, pos(P, propopen)), at(X, P, Y).
+compat(X, N):- atom(N, pos(P, labelopen)), at(X, P, Y).
 
 % or: at least one child is compatible
 compat(X, N) :- or(N), child(N, C), compat(X, C).
@@ -147,6 +155,8 @@ covers(N, prop(K)) :- atom(N, propopen), val(_, K, _).   % OPEN: any property
 
 covers(N, pos(P, lab(L))) :- atom(N, pos(P, label(L))).
 covers(N, pos(P, prop(K))) :- atom(N, pos(P, prop(K, _))).
+covers(N, pos(P, lab(L))) :- atom(N, pos(P, labelopen)), label(_, L).
+covers(N, pos(P, prop(K))) :- atom(N, pos(P, propopen)), val(_, K, _).
 
 % a component ends at a leaf that does not describe it
 fail(X, T) :- on(X, T, C, N), not inner(N), not covers(N, C).
