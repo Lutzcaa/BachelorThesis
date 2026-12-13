@@ -1,5 +1,5 @@
-import clingo;
-import time;
+import clingo
+import time
 
 test = "test_3"
 dir = "testfiles/" + test + "/"
