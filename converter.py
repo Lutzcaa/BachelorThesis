@@ -87,7 +87,7 @@ class GraphConverter:
         self.edges = dict()   # edge id -> (label, endpoints, properties)
 
     # ---------- 1. collecting ----------
-    def load(self, path):
+    def load_file(self, path):
         with open(path) as f:
             rows = json.load(f)
         for row in rows:
@@ -101,6 +101,10 @@ class GraphConverter:
                 else:
                     element_id = self.make_id("n", value["identity"])
                     self.add_node(element_id, value["labels"], value["properties"])
+
+    def load_files(self, *files):
+        for path in files:
+            self.load_file(path)
 
     def make_id(self, kind: str, raw_id: int):
         if kind == "n":

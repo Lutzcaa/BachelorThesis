@@ -25,7 +25,7 @@
 #defined abstract/1.
 #defined edge/1. #defined edgeType/1.
 #defined src/2.  #defined tgt/2.
-#defined ref/3.  #defined abstract/1.
+#defined ref/3. #defined ref/2.
 
 % elements to be typed 
 elem(X) :- node(X).
@@ -170,3 +170,5 @@ fail(X, T) :- or(O), next(X, T, C1, O, M1), next(X, T, C2, O, M2), M1 != M2, sam
 conf(X, T) :- cand(X, T), not fail(X, T).
 
 #show conf/2.
+#show node/1. #show edge/1.
+#show src/2. #show tgt/2.
