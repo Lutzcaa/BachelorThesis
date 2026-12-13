@@ -67,6 +67,20 @@ class PGTypeChecker:
         lines.insert(1, "  ".join("-" * width for width in widths))
         return "\n".join(lines) + "\n"
 
+    def stats(self):
+        """Return the most important numbers as a dict (only meaningful with stats=True)."""
+        s = self.ctl.statistics
+        return {
+            "ground time (s)": round(self.times["ground"], 3),
+            "solve time (s)": round(self.times["solve"], 3),
+            "models":   int(s["summary"]["models"]["enumerated"]),
+            "rules": int(s["problem"]["lp"]["rules"]),
+            "atoms": int(s["problem"]["lp"]["atoms"]),
+        }
+
+    def format_stats(self):
+        return "\n".join(f"{key:<16} {value}" for key, value in self.stats().items()) + "\n"
+
     def save(self, path):
         with open(path, "w") as f:
             f.write(self.format())

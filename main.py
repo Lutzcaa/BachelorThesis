@@ -1,4 +1,5 @@
 import argparse
+import logging
 import sys
 
 from converter import GraphConverter
@@ -15,16 +16,17 @@ def cmd_convert(args):
         print(g.to_string())
 
 def cmd_type(args):
-    type_checker = PGTypeChecker()
+    type_checker = PGTypeChecker(stats=args.stats)
     type_checker.load_files(*args.input)
     type_checker.solve()
+    if args.stats:
+        logging.info("\n" + type_checker.format_stats())
     if args.output:
         type_checker.save(args.output)
         print("Saved to file: " + args.output)
     else:
         print("Completed typing")
         print(type_checker.format())
-
 def cmd_check(args):
     g = GraphConverter()
     g.load_files(*args.input)
@@ -35,7 +37,7 @@ def cmd_check(args):
     else:
         print("Converted clingo facts")
         print(g.to_string())
-    type_checker = PGTypeChecker()
+    type_checker = PGTypeChecker(stats=args.stats)
     for f in args.schema:
         type_checker.load_files(f)
     type_checker.add_facts(converted_facts)
@@ -46,8 +48,12 @@ def cmd_check(args):
     else:
         print("Completed typing")
         print(type_checker.format())
+    if args.stats:
+        logging.info("\n" + type_checker.format_stats())
 
 def main():
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+
     parser = argparse.ArgumentParser(
         description="Type the nodes and edges of a property graph against PG-Types, using clingo.")
     sub = parser.add_subparsers(dest="command", required=True, metavar="COMMAND")
@@ -73,6 +79,8 @@ def main():
                         help="schema and graph files in clingo format (.lp)")
     p_type.add_argument("-o", "--output", metavar="FILE",
                         help="write the typing to FILE instead of printing it")
+    p_type.add_argument("--stats", action="store_true",
+                        help="print grounding/solving statistics")
 
     # python main.py check --schema schema.lp nodes.json edges.json --facts graph.lp
     p_check = sub.add_parser(
@@ -88,6 +96,9 @@ def main():
                          help="write the typing to FILE instead of printing it")
     p_check.add_argument("--facts", metavar="FILE",
                          help="also save the converted facts to FILE")
+
+    p_check.add_argument("--stats", action="store_true",
+                        help="print grounding/solving statistics")
 
     p_convert.set_defaults(func=cmd_convert)
     p_type.set_defaults(func=cmd_type)
