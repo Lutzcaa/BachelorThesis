@@ -15,7 +15,7 @@ nodeType(salaried).
 abstract(salaried). % marks this type as abstract
 root(salaried, s0).
     and(s0). child(s0, s1).
-        atom(s1, prop(salary, int)).
+        atom(s1, prop("salary", int)).
 
 %   (person: Person {name STRING});
 
@@ -23,15 +23,15 @@ nodeType(person).
 root(person, p0).
     and(p0). child(p0, p1; p0, p2).
         atom(p1, label("Person")).
-        atom(p2, prop(name,string)).
+        atom(p2, prop("name",string)).
 
 %   (employee: person & salaried & Employee)
 
 nodeType(employee).
 root(employee, em0).
     and(em0). child(em0, em1; em0, em2; em0, em3).
-        ref(em1, person).
-        ref(em2, salaried).
+        ref(em1, "person").
+        ref(em2, "salaried").
         atom(em3, label("Employee")).
 
 % ========================================================================================
@@ -42,6 +42,7 @@ root(employee, em0).
 % (a3: {salary int}) -> no typing since salaried is abstract
 % ========================================================================================
 
-node(a1). label(a1, "Person"). val(a1, name, string).
-node(a2). label(a2, "Person"). label(a2, "Employee"). val(a2, name, string). val(a2, salary, int).
-node(a3). val(a3, salary, int).
+node(a1). label(a1, "Person"). val(a1, "name", string).
+node(a2). label(a2, "Person"). label(a2, "Employee"). val(a2, "name", string). val(a2, "salary", int).
+node(a3). val(a3, "salary", int).
+

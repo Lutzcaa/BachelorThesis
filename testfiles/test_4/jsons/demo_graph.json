@@ -1,0 +1,189 @@
+[
+  {
+    "a": {
+      "identity": 0,
+      "labels": [
+        "Student"
+      ],
+      "properties": {
+        "name": "Ben"
+      },
+      "elementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:0"
+    },
+    "r": {
+      "identity": 1152924803141730304,
+      "start": 0,
+      "end": 2,
+      "type": "EnrolledIn",
+      "properties": {
+        "grade": 1,
+        "since": {
+          "year": 2026,
+          "month": 10,
+          "day": 1
+        }
+      },
+      "elementId": "5:7afa2711-eaad-46e3-b906-b1cb5035c9da:1152924803141730304",
+      "startNodeElementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:0",
+      "endNodeElementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:2"
+    },
+    "b": {
+      "identity": 2,
+      "labels": [
+        "Course"
+      ],
+      "properties": {
+        "ects": 6.0,
+        "title": "Logic"
+      },
+      "elementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:2"
+    }
+  },
+  {
+    "a": {
+      "identity": 6,
+      "labels": [
+        "Student"
+      ],
+      "properties": {
+        "name": "Anna",
+        "semester": 3
+      },
+      "elementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:6"
+    },
+    "r": {
+      "identity": 1152921504606846982,
+      "start": 6,
+      "end": 0,
+      "type": "Knows",
+      "properties": {},
+      "elementId": "5:7afa2711-eaad-46e3-b906-b1cb5035c9da:1152921504606846982",
+      "startNodeElementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:6",
+      "endNodeElementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:0"
+    },
+    "b": {
+      "identity": 0,
+      "labels": [
+        "Student"
+      ],
+      "properties": {
+        "name": "Ben"
+      },
+      "elementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:0"
+    }
+  },
+  {
+    "a": {
+      "identity": 6,
+      "labels": [
+        "Student"
+      ],
+      "properties": {
+        "name": "Anna",
+        "semester": 3
+      },
+      "elementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:6"
+    },
+    "r": {
+      "identity": 1155173304420532230,
+      "start": 6,
+      "end": 1,
+      "type": "Knows",
+      "properties": {},
+      "elementId": "5:7afa2711-eaad-46e3-b906-b1cb5035c9da:1155173304420532230",
+      "startNodeElementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:6",
+      "endNodeElementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:1"
+    },
+    "b": {
+      "identity": 1,
+      "labels": [
+        "Student",
+        "Tutor"
+      ],
+      "properties": {
+        "name": "Clara"
+      },
+      "elementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:1"
+    }
+  },
+  {
+    "a": {
+      "identity": 6,
+      "labels": [
+        "Student"
+      ],
+      "properties": {
+        "name": "Anna",
+        "semester": 3
+      },
+      "elementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:6"
+    },
+    "r": {
+      "identity": 1152924803141730310,
+      "start": 6,
+      "end": 2,
+      "type": "EnrolledIn",
+      "properties": {
+        "since": {
+          "year": 2026,
+          "month": 10,
+          "day": 1
+        }
+      },
+      "elementId": "5:7afa2711-eaad-46e3-b906-b1cb5035c9da:1152924803141730310",
+      "startNodeElementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:6",
+      "endNodeElementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:2"
+    },
+    "b": {
+      "identity": 2,
+      "labels": [
+        "Course"
+      ],
+      "properties": {
+        "ects": 6.0,
+        "title": "Logic"
+      },
+      "elementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:2"
+    }
+  },
+  {
+    "a": {
+      "identity": 6,
+      "labels": [
+        "Student"
+      ],
+      "properties": {
+        "name": "Anna",
+        "semester": 3
+      },
+      "elementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:6"
+    },
+    "r": {
+      "identity": 1155176602955415558,
+      "start": 6,
+      "end": 3,
+      "type": "EnrolledIn",
+      "properties": {
+        "since": {
+          "year": 2026,
+          "month": 10,
+          "day": 1
+        }
+      },
+      "elementId": "5:7afa2711-eaad-46e3-b906-b1cb5035c9da:1155176602955415558",
+      "startNodeElementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:6",
+      "endNodeElementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:3"
+    },
+    "b": {
+      "identity": 3,
+      "labels": [
+        "Course"
+      ],
+      "properties": {
+        "ects": 6,
+        "title": "Databases"
+      },
+      "elementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:3"
+    }
+  }
+]

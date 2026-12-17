@@ -1,0 +1,72 @@
+[
+  {
+    "n": {
+      "identity": 5,
+      "labels": [
+        "TypeTest"
+      ],
+      "properties": {
+        "dur": {
+          "months": 0,
+          "days": 1,
+          "seconds": 7200,
+          "nanoseconds": 0
+        },
+        "b": true,
+        "s": "hello",
+        "d": {
+          "year": 2026,
+          "month": 12,
+          "day": 13
+        },
+        "pt": {
+          "srid": 7203,
+          "x": 1.0,
+          "y": 2.0,
+          "z": null
+        },
+        "f": 3.14,
+        "lt": {
+          "hour": 10,
+          "minute": 15,
+          "second": 30,
+          "nanosecond": 0
+        },
+        "i": 42,
+        "zt": {
+          "hour": 10,
+          "minute": 15,
+          "second": 30,
+          "nanosecond": 0,
+          "timeZoneOffsetSeconds": 3600
+        },
+        "zdt": {
+          "year": 2026,
+          "month": 12,
+          "day": 13,
+          "hour": 10,
+          "minute": 15,
+          "second": 30,
+          "nanosecond": 0,
+          "timeZoneOffsetSeconds": 3600,
+          "timeZoneId": "Europe/Vienna"
+        },
+        "l": [
+          1,
+          2,
+          3
+        ],
+        "ldt": {
+          "year": 2026,
+          "month": 12,
+          "day": 13,
+          "hour": 10,
+          "minute": 15,
+          "second": 30,
+          "nanosecond": 0
+        }
+      },
+      "elementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:5"
+    }
+  }
+]

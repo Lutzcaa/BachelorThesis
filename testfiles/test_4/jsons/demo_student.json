@@ -1,0 +1,40 @@
+[
+  {
+    "n": {
+      "identity": 0,
+      "labels": [
+        "Student"
+      ],
+      "properties": {
+        "name": "Ben"
+      },
+      "elementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:0"
+    }
+  },
+  {
+    "n": {
+      "identity": 1,
+      "labels": [
+        "Student",
+        "Tutor"
+      ],
+      "properties": {
+        "name": "Clara"
+      },
+      "elementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:1"
+    }
+  },
+  {
+    "n": {
+      "identity": 6,
+      "labels": [
+        "Student"
+      ],
+      "properties": {
+        "name": "Anna",
+        "semester": 3
+      },
+      "elementId": "4:7afa2711-eaad-46e3-b906-b1cb5035c9da:6"
+    }
+  }
+]

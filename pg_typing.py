@@ -1,5 +1,8 @@
+import logging
+import sys
 import time
 import clingo
+from pathlib import Path
 
 class PGTypeChecker:
 
@@ -82,5 +85,10 @@ class PGTypeChecker:
         return "\n".join(f"{key:<16} {value}" for key, value in self.stats().items()) + "\n"
 
     def save(self, path):
-        with open(path, "w") as f:
-            f.write(self.format())
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        try:
+            with open(path, "w") as f:
+                f.write(self.to_string())
+        except OSError as e:
+            logging.error(f"could not write {path}: {e}")
+            sys.exit(1)

@@ -1,6 +1,5 @@
 import argparse
 import logging
-import sys
 
 from converter import GraphConverter
 from pg_typing import PGTypeChecker
@@ -27,6 +26,7 @@ def cmd_type(args):
     else:
         print("Completed typing")
         print(type_checker.format())
+        
 def cmd_check(args):
     g = GraphConverter()
     g.load_files(*args.input)

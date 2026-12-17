@@ -1,7 +1,8 @@
 import json
 import logging
+import sys
 from enum import StrEnum
-
+from pathlib import Path
 
 class PropTypes(StrEnum):
     """
@@ -104,7 +105,15 @@ class GraphConverter:
 
     def load_files(self, *files):
         for path in files:
-            self.load_file(path)
+            try:
+                self.load_file(path)
+            except FileNotFoundError:
+                logging.error(f"file not found: {path}")
+                sys.exit(1)
+            except OSError as e:
+                logging.error(f"could not open {path}: {e}")
+                sys.exit(1)
+            
 
     def make_id(self, kind: str, raw_id: int):
         if kind == "n":
@@ -162,5 +171,6 @@ class GraphConverter:
         return "\n".join(lines) + "\n"
 
     def save(self, path):
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
         with open(path, "w") as f:
             f.write(self.to_string())
